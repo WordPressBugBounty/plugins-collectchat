@@ -1,17 +1,18 @@
-=== Chatbot for WordPress by Collect.chat ⚡️ ===
-Contributors: collectchat 
-Tags: chatbot, bot, chat bot, lead generation, chat widget
-Requires at least: 4.5.0
-Tested up to: 7.0
-Stable tag: 2.5.1
+=== Chatbot and Lead Generation by Collectchat ⚡️ ===
+Contributors: collectchat
+Tags: chatbot, lead generation, lead capture, conversational form, chat widget
+Requires at least: 4.5
+Tested up to: 7.2
+Requires PHP: 5.6
+Stable tag: 2.5.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Chatbots without AI are the easiest way to collect leads & data from visitors. Create a free chatbot without coding using Collect.chat. Never miss an opportunity by engaging every site visitor.
+Lead generation chatbot that captures leads, books appointments and runs surveys in a chat widget. Free plan, no coding or AI needed.
 
 == Description ==
 
-Connect with your website visitors for free using a chatbot widget. This chatbot WordPress plugin from Collect.chat is the easiest way to add a chat widget to your site. Watch your conversions skyrocket with customer communication in real-time and zero effort on your side.
+Connect with your website visitors for free using a chatbot widget. This chatbot WordPress plugin from Collectchat is the easiest way to add a chat widget to your site. Watch your conversions skyrocket with customer communication in real-time and zero effort on your side.
 
 **TOP 10 BENEFITS:**
 
@@ -47,15 +48,15 @@ We provide full customer support to help you achieve your goals. Here’s what o
 
 > “Collect.chat has been super useful for us and we have certainly seen a growth in our subscriptions per month. With the contribution of this widget, we have even seen an average 30% increase in the total monthly subscriptions.”
 ★★★★★
-— Evi Katsoulieri, GrowthRocks
+Evi Katsoulieri, GrowthRocks
 
 > “The templates are amazing. Very easy to setup and very powerful. Its a great services that its the equivalent of having a 24/7 employee that does a great onboarding experience for your prospects.”
 ★★★★★
-— Victor Bustillos, Webjoy
+Victor Bustillos, Webjoy
 
-> “My workflow is simplified by replacing Drift, Intercom, Typeform into one tool — Collect.chat!”
+> “My workflow is simplified by replacing Drift, Intercom, Typeform into one tool: Collect.chat!”
 ★★★★★
-— Saran Kumar, Yatramantra
+Saran Kumar, Yatramantra
 
 **INDUSTRY-WISE USES OF CHATBOT**
 
@@ -170,18 +171,18 @@ The fully automated chat bot will collect leads even when all of your sales reps
 
 
 = Insure your Paid Traffic =
-Capturing email addresses is essential when you pay for the traffic to your website. Collect.chat acts as the insurance policy for your paid traffic.
+Capturing email addresses is essential when you pay for the traffic to your website. Collectchat acts as the insurance policy for your paid traffic.
 
 = Powerful Data Metrics =
-Collect.chat visually displays your data. Through our in-depth analysis, you will understand the requirements of your customers and thus improve your service.
+Collectchat visually displays your data. Through our in-depth analysis, you will understand the requirements of your customers and thus improve your service.
 
 = Copy-Paste to Install =
-To install Collect.chat’s wp chatbot on your website, all you have to do is copy and paste the snippet code. It is a one-time process.
+To install Collectchat’s wp chatbot on your website, all you have to do is copy and paste the snippet code. It is a one-time process.
 
 
 = Make a Chatbot in Minutes =
 
-Nobody has ever made chatbot making as easy as Collect.chat. Using our simple drag-and-drop approach you can design and script a chatbot in minutes.
+Nobody has ever made chatbot making as easy as Collectchat. Using our simple drag-and-drop approach you can design and script a chatbot in minutes.
  
 [youtube https://www.youtube.com/watch?v=JhcqBT0W6VQ]
 
@@ -269,7 +270,7 @@ Email, Newsletters, Contacts, Call Tracking, Calendar,Bookmarks, Accounting, Ads
 
 **DEMO**
 
-You can see a demo chatbot on our website here - [Collect.chat](https://collect.chat/). Just click on the Try Demo chat button.
+You can see a demo chatbot on our website here - [Collectchat](https://collect.chat/). Just click on the Try Demo chat button.
 
 **SUPPORT**
 
@@ -277,62 +278,68 @@ You can see a demo chatbot on our website here - [Collect.chat](https://collect.
 
 **REGULAR UPDATES**
 
-We update our product regularly. For latest updates from Collect.chat, please visit - [https://updates.collect.chat/](https://updates.collect.chat/)
+We update our product regularly. For latest updates from Collectchat, please visit - [https://updates.collect.chat/](https://updates.collect.chat/)
 
 == Installation ==
 
 1. Add this plugin using your Wordpress admin.
-2. Get new account from <a target="_blank" href="https://collect.chat/">Collect.chat</a>. 
+2. Get new account from <a target="_blank" href="https://collect.chat/">Collectchat</a>. 
 3. Design your Chatbot using our Drag & Drop Dashboard.
-3. Copy the snippet code to Collect.chat settings in WordPress admin dashboard.
+3. Copy the snippet code to Collectchat settings in WordPress admin dashboard.
 
 Need help? <a target="_blank" href="https://help.collect.chat/article/show/56885-add-to-wordpress">Read Install Instructions</a> or <a target="_blank" href="https://www.youtube.com/watch?v=JhcqBT0W6VQ">Watch a short tutorial</a>
 
 == Frequently Asked Questions ==
 
-= Can I use Collect.chat for free? =
+= Can I use Collectchat for free? =
 Yes, anybody can make a chatbot and get started right away. We have a Free forever plan. No credit card required. Adding a chat interface will boost the engagement on your site. Those who have more visitors or seeking advanced features can always upgrade to a paid plan.
 
 
 = Are there any hidden fees? = 
 Nope. You only have to opt for a paid plan, if you have high traffic or need access to our advanced features.
 
-= What is Collect.chat, in brief? =
-Using Collect.chat, you can setup a chatbot on your website; in a matter of minutes; without having to code a single line. Our chatbot will take your visitor experience to the next level and collects data in an interactive way.
+= What is Collectchat, in brief? =
+Using Collectchat, you can setup a chatbot on your website; in a matter of minutes; without having to code a single line. Our chatbot will take your visitor experience to the next level and collects data in an interactive way.
 
 = How much coding is involved? =
 Zero! All you have to do is simply drag and drop from our collection of tried and tested message types to make the conversation for the chatbot.
 
 = Will the chatbot slow down my site? =
-Nope. Collect.chat will handle the heavy work for you. The chatbot runs on worldclass AWS S3 CDN and Microsoft Azure Cloud. You don’t have to worry about a thing.
+Nope. Collectchat will handle the heavy work for you. The chatbot runs on worldclass AWS S3 CDN and Microsoft Azure Cloud. You don’t have to worry about a thing.
 
 = Can I rely on the chatbot? =
 Reliability is our top priority! Once the chatbot is deployed, it will be available 24x7 to greet your visitors and collect their information. Every response is recorded.
 
-= Is Collect.chat a Messenger Chatbot plugin? =
+= Is Collectchat a Messenger Chatbot plugin? =
 Our chatbot interacts with customers inside your website, without taking them to the messenger platform. Many users are reluctant to communicate from their Facebook profile because of privacy reasons. We do have the feature to redirect the user to your messenger after the conversation is complete.
 
 = Can I chat with customers in real-time? =
-Collect.chat is not a live chat widget. It works automatically on pre-designed conversations that the bot maker has designed. You get instant email messages about the conversation and can get in touch after qualifying them. However, you can add links of Messenger, Tawk.to, Whatsapp to help the user if necessary. It’s time to replace tools like Zopim, Chatra, Livechatinc, Formilla, Jivo chat, Crisp, WP Live chat and see better results with chatbots.
+Collectchat is not a live chat widget. It works automatically on pre-designed conversations that the bot maker has designed. You get instant email messages about the conversation and can get in touch after qualifying them. However, you can add links of Messenger, Tawk.to, Whatsapp to help the user if necessary. It’s time to replace tools like Zopim, Chatra, Livechatinc, Formilla, Jivo chat, Crisp, WP Live chat and see better results with chatbots.
 
 = Why should I use a chatbot and not a contact form? =
-Contact forms are static by nature. Adding a form to a chatbot on a site is similar to how you would put a donation box in a sales store and just hopes that people will donate. Unfortunately that doesn’t happen. You need to be proactive and that’s exactly what chatbots can do. They capture the attention of the user in a gentle manner and gets to know them. Then slowly the bot is able to progress the conversation and get all the details you need and still end up delivering a great user experience. Plugins like Contact Form 7, Ninja Forms, WPForms, Fluent forms, Everest Forms can help you set up contact forms. But only Collect.chat can help you make interactive bots for your website.
+Contact forms are static by nature. Adding a form to a chatbot on a site is similar to how you would put a donation box in a sales store and just hopes that people will donate. Unfortunately that doesn’t happen. You need to be proactive and that’s exactly what chatbots can do. They capture the attention of the user in a gentle manner and gets to know them. Then slowly the bot is able to progress the conversation and get all the details you need and still end up delivering a great user experience. Plugins like Contact Form 7, Ninja Forms, WPForms, Fluent forms, Everest Forms can help you set up contact forms. But only Collectchat can help you make interactive bots for your website.
 
 = Why should I stop using pop-up forms? =
-Pop up forms interfere with the browsing experience. That’s what they are designed to do. No matter which plugin you use; OptinMonster, Popup Builder, Poptin, WP Popups, the result is the same. You are delivering a poor customer experience that might annoy the user to the end, that they might not come back or recommend your service to others. This where Collect.chat is different. Our bots do not disturb the user. They only open when the user clicks on the avatar (unless you have set a trigger). 
+Pop up forms interfere with the browsing experience. That’s what they are designed to do. No matter which plugin you use; OptinMonster, Popup Builder, Poptin, WP Popups, the result is the same. You are delivering a poor customer experience that might annoy the user to the end, that they might not come back or recommend your service to others. This where Collectchat is different. Our bots do not disturb the user. They only open when the user clicks on the avatar (unless you have set a trigger). 
 
 = Why is embedding a chatbot better than creating a squeeze page? =
 Squeeze pages and splash pages have the same issues as a contact form. They are not proactive. Chatbots are interactive and more fun to use. Our bots can be easily embedded on a wordpress post or page. Here are the instructions for embedding the bot.
 
-= How can I get more help with the Collect.chat? =
+= How can I get more help with the Collectchat? =
 Please go to help.collect.chat and see if your questions are already answered. We also have a community of chatbot makers that you should check out. If you are still unable to get your answers, please mail to care@collect.chat
 
 == Screenshots ==
-1. How Collect.chat widget looks on your website.
-3. Collect.chat drag & drop chatbot builder.
+1. How the Collectchat widget looks on your website.
 2. WordPress settings page.
+3. Collectchat drag and drop chatbot builder.
  
 == Changelog ==
+= 2.5.2 =
+* Support for WordPress 7.2
+* Prepare the deactivation dialog for jQuery 4
+* Fix PHP warnings on the settings page and when saving posts
+* Fix translations and rename Collect.chat to Collectchat in the plugin
+
 = 2.5.1 =
 * Support for WordPress 7.0
 
@@ -472,3 +479,6 @@ Tested on WordPress 5.4
 = 2.4.8 =
 * Support for WordPress 6.9
 * Bug fixes
+
+= 2.5.2 =
+* Support for WordPress 7.2 and bug fixes

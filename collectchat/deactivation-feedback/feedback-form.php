@@ -137,7 +137,7 @@ if ( ! function_exists( 'collectchat_add_deactivation_feedback_dialog_box' ) ) {
 					collectchatModalRegisterEventHandlers();
 					
 					function collectchatModalRegisterEventHandlers() {
-						\$deactivateLink.click( function( evt ) {
+						\$deactivateLink.on( 'click', function( evt ) {
 							evt.preventDefault();
 
 							/* Display the dialog box.*/
@@ -249,7 +249,7 @@ if ( ! function_exists( 'collectchat_add_deactivation_feedback_dialog_box' ) ) {
 								var reasonInputHtml = '<div class=\"collectchat-modal-reason-input\"><span class=\"message\"></span>' + ( ( 'textfield' === _parent.data( 'input-type' ) ) ? '<input type=\"text\" />' : '<textarea rows=\"5\" maxlength=\"200\"></textarea>' ) + '</div>';
 
 								_parent.append( $( reasonInputHtml ) );
-								_parent.find( 'input, textarea' ).attr( 'placeholder', _parent.data( 'input-placeholder' ) ).focus();
+								_parent.find( 'input, textarea' ).attr( 'placeholder', _parent.data( 'input-placeholder' ) ).trigger( 'focus' );
 
 								if ( collectchatModalIsReasonSelected( 'OTHER' ) ) {
 									\$modal.find( '.message' ).text( '" . __( 'Please tell us the reason so we can improve it.', 'collectchat' ) . "' ).show();
@@ -387,7 +387,7 @@ if ( ! function_exists( 'collectchat_submit_uninstall_reason_action' ) ) {
 			}
 			echo 'done';
 		} else {
-			echo $response->get_error_code() . ': ' . $response->get_error_message();
+			echo esc_html($response->get_error_code() . ': ' . $response->get_error_message());
 		}
 		exit;
 	}

@@ -1,12 +1,16 @@
 <?php
 /**
- * Plugin Name: Collect.chat - Chatbot
- * Version: 2.5.1
+ * Plugin Name: Collectchat Chatbot
+ * Version: 2.5.2
  * Plugin URI: https://collect.chat
- * Description: Chatbots are the simplest, easiest way to collect leads & data from visitors. Create free chatbot without coding using Collect.chat. Never miss an opportunity by engaging every site visitor.
+ * Description: No-code chatbot for lead generation, appointment booking and surveys. Build your bot in Collectchat and add it to any page or post.
  * Author: Collect.chat Inc.
  * Author URI: https://collect.chat
+ * Requires at least: 4.5
+ * Requires PHP: 5.6
+ * Text Domain: collectchat
  * License: GPLv3
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  */
 
 // exit if accessed directly
@@ -17,10 +21,10 @@ if (!defined('ABSPATH'))
 
 define('CC_PLUGIN_DIR', str_replace('\\', '/', dirname(__FILE__)));
 
-if (!class_exists('ScriptLoader'))
+if (!class_exists('Collectchat_Script_Loader'))
 {
 
-    class ScriptLoader
+    class Collectchat_Script_Loader
     {
 
 
@@ -106,7 +110,7 @@ if (!class_exists('ScriptLoader'))
             }
             else
             {
-                return 'Please enter a valid Collect.chat bot id';
+                return esc_html__('Please enter a valid Collectchat bot ID', 'collectchat');
             }
 		
 		}
@@ -114,8 +118,9 @@ if (!class_exists('ScriptLoader'))
 
         function collectchat_activation_redirect($plugin)
         {
-			if( $plugin == plugin_basename( __FILE__ ) ) {
-				exit(wp_redirect(admin_url('admin.php?page=collectchat')));
+			if( $plugin == plugin_basename( __FILE__ ) && isset($_GET['action']) && 'activate' === $_GET['action'] ) {
+				wp_safe_redirect(admin_url('admin.php?page=collectchat'));
+				exit;
 			}
         }
 
@@ -142,13 +147,13 @@ if (!class_exists('ScriptLoader'))
             {
 		?>
 			<div class="notice notice-error" style="display: flex;">
-					<a href="https://collect.chat" class="logo" style="margin: auto;"><img src="https://collect.chat/assets/images/logo-black.png" width="60px" height="60px"  alt="Collect.chat"/></a>
+					<a href="https://collect.chat" class="logo" style="margin: auto;"><img src="https://collect.chat/assets/images/logo-black.png" width="60px" height="60px"  alt="Collectchat"/></a>
 					<div style="flex-grow: 1; margin: 15px 15px;">
-						<h4 style="margin: 0;"><?php _e('Add chatbot snippet to continue', 'collectchat'); ?></h4>
-						<p><?php _e('Oops!😓 It appears that your Collect.chat chatbot is not configured correctly.', 'collectchat'); ?></p>
+						<h4 style="margin: 0;"><?php esc_html_e('Add chatbot snippet to continue', 'collectchat'); ?></h4>
+						<p><?php esc_html_e('Your Collectchat chatbot is not set up yet. Add your bot snippet to show it on your site.', 'collectchat'); ?></p>
 					</div>
-					    <a href="https://dashboard.collect.chat/getstarted?user=<?php echo esc_attr(wp_get_current_user()->user_email); ?>&source=wordpress" target="_blank" class="button button-primary" style="margin: auto 15px; background-color: #208a46; border-color: #208a46; text-shadow: none; box-shadow: none;"><?php _e('Create a free account', 'collectchat'); ?></a>
-					    <a href="admin.php?page=collectchat" class="button button-primary" style="margin: auto 15px; background-color: #f16334; border-color: #f16334; text-shadow: none; box-shadow: none;"><?php _e('Add the bot snippet', 'collectchat'); ?></a>
+					    <a href="https://dashboard.collect.chat/getstarted?user=<?php echo esc_attr(wp_get_current_user()->user_email); ?>&source=wordpress" target="_blank" class="button button-primary" style="margin: auto 15px; background-color: #208a46; border-color: #208a46; text-shadow: none; box-shadow: none;"><?php esc_html_e('Create a free account', 'collectchat'); ?></a>
+					    <a href="admin.php?page=collectchat" class="button button-primary" style="margin: auto 15px; background-color: #f16334; border-color: #f16334; text-shadow: none; box-shadow: none;"><?php esc_html_e('Add the bot snippet', 'collectchat'); ?></a>
             </div>
 		<?php
             }
@@ -161,21 +166,24 @@ if (!class_exists('ScriptLoader'))
                 $ignore_rating = empty($settings['ignore_rating']) ? "" : $settings['ignore_rating'];
                 if($ignore_rating != "yes"){
                     $date1 = $settings['installedOn'];
-                    $date2 = date("Y/m/d");
+                    $date2 = gmdate("Y/m/d");
                     $diff = abs(strtotime($date2) - strtotime($date1));
                     $days = floor($diff / (60*60*24));
                     if($days >= 7){
                         $cc_new_URI = $_SERVER['REQUEST_URI'];
                         $cc_new_URI = add_query_arg('collectchat-ignore-notice', '0', $cc_new_URI);
-                        $cc_new_URI = esc_url($cc_new_URI);
                         echo '<div class="notice notice-success">';
-                        echo '<div style="display:flex;"><a href="https://collect.chat" class="logo" style="margin: auto;"><img src="https://collectcdn.com/assets/heart.gif" width="60px" height="60px"  alt="Collect.chat"/></a>';
-                        printf(__('<div style="flex-grow:1;margin: 15px;"><h4 style="margin: 0;">Awesome! You have been using <a href="admin.php?page=collectchat">Collect.chat</a> chatbot plugin for more than 1 week 😎</h4>
-                        <p>Would you mind taking a few seconds to give it a 5-star rating on WordPress?<br/>Thank you in advance :)</p></div></div>'));
-                        printf(__('<a href="%2$s" class="button button-primary" style="margin-bottom: 10px; background-color: #208a46; border-color: #208a46;" target="_blank">Ok, you deserved it</a>
-                        <a class="button button-primary" style="margin-bottom: 10px;" href="%1$s">I already did</a>
-                        <a class="button button-error" style="margin-bottom: 10px;" href="%1$s">No, not good enough</a>', 'advanced-database-cleaner'), $cc_new_URI,
-                        'https://wordpress.org/support/plugin/collectchat/reviews/?filter=5');
+                        echo '<div style="display:flex;"><a href="https://collect.chat" class="logo" style="margin: auto;"><img src="https://collectcdn.com/assets/heart.gif" width="60px" height="60px" alt="Collectchat"/></a>';
+                        echo '<div style="flex-grow:1;margin: 15px;"><h4 style="margin: 0;">';
+                        printf(
+                            /* translators: %s: link to the Collectchat settings page */
+                            esc_html__('You have been using the %s chatbot plugin for more than a week 😎', 'collectchat'),
+                            '<a href="' . esc_url(admin_url('admin.php?page=collectchat')) . '">Collectchat</a>'
+                        );
+                        echo '</h4><p>' . esc_html__('Would you mind taking a few seconds to give it a 5-star rating on WordPress.org? Thank you in advance.', 'collectchat') . '</p></div></div>';
+                        echo '<a href="' . esc_url('https://wordpress.org/support/plugin/collectchat/reviews/?filter=5#new-post') . '" class="button button-primary" style="margin-bottom: 10px; background-color: #208a46; border-color: #208a46;" target="_blank">' . esc_html__('Ok, you deserved it', 'collectchat') . '</a> ';
+                        echo '<a class="button button-primary" style="margin-bottom: 10px;" href="' . esc_url($cc_new_URI) . '">' . esc_html__('I already did', 'collectchat') . '</a> ';
+                        echo '<a class="button button-error" style="margin-bottom: 10px;" href="' . esc_url($cc_new_URI) . '">' . esc_html__('No, not good enough', 'collectchat') . '</a>';
                         echo "</div>";
                     }
                 }
@@ -219,7 +227,7 @@ if (!class_exists('ScriptLoader'))
             if ($initialSettings === false)
             {
                 $initialSettings['showOn'] = 'all';
-                $initialSettings['installedOn'] = date("Y/m/d");
+                $initialSettings['installedOn'] = gmdate("Y/m/d");
                 update_option('collectchat-plugin-settings', $initialSettings);
             } 
             if($initialSettings === true && !$initialSettings['showOn']) {
@@ -227,12 +235,12 @@ if (!class_exists('ScriptLoader'))
                 update_option('collectchat-plugin-settings', $initialSettings);
             } 
             if($initialSettings === true && !$initialSettings['installedOn']) {
-                $initialSettings['installedOn'] = date("Y/m/d");
+                $initialSettings['installedOn'] = gmdate("Y/m/d");
                 update_option('collectchat-plugin-settings', $initialSettings);
             }
             
             // add meta box to all post types
-            add_meta_box('cc_all_post_meta', esc_html__('Collect.chat Snippet:', 'collectchat-settings') , 'collectchat_meta_setup', array(
+            add_meta_box('cc_all_post_meta', esc_html__('Collectchat snippet', 'collectchat') , 'collectchat_meta_setup', array(
                 'post',
                 'page'
             ) , 'normal', 'default');
@@ -246,7 +254,7 @@ if (!class_exists('ScriptLoader'))
         // adds menu item to wordpress admin dashboard
         function admin_menu()
         {
-            add_menu_page(__('Collect.chat', 'collectchat-settings') , __('Collect.chat', 'collectchat-settings') , 'manage_options', 'collectchat', array(&$this,
+            add_menu_page(__('Collectchat', 'collectchat') , __('Collectchat', 'collectchat') , 'manage_options', 'collectchat', array(&$this,
                 'collectchat_options_panel'
             ) , 'data:image/svg+xml;base64,PHN2ZyBpZD0ic3ZnIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwLCAwLCA0MDAsNDAwIj48ZyBpZD0ic3ZnZyI+PHBhdGggaWQ9InBhdGgwIiBkPSJNMTkxLjM1OCA2NC45MjYgQyAxMTEuNjcyIDcwLjg0OSw1My41MTkgMTQzLjgwNCw2NS4zNTIgMjIzLjAwNiBDIDY3LjY4MiAyMzguNTk5LDc0LjI5MyAyNTcuMzc3LDgyLjA5OCAyNzAuNTcyIEwgODIuOTMzIDI3MS45ODMgNzkuMTQ5IDI4Ni4yMzkgQyA3Ny4wNjggMjk0LjA3OSw3NC41MjQgMzAzLjY3MCw3My40OTYgMzA3LjU1MSBDIDcyLjQ2NyAzMTEuNDMzLDcwLjE0MCAzMjAuMTk4LDY4LjMyMyAzMjcuMDI5IEwgNjUuMDIxIDMzOS40NTAgMTM0LjM0NSAzMzkuNTM1IEMgMjA2LjM3OCAzMzkuNjIzLDIwOS4wMTAgMzM5LjU4OSwyMTguMjA3IDMzOC40MzggQyAyNzkuODcyIDMzMC43MjUsMzI5LjExMyAyODIuMTIwLDMzNy4yOTYgMjIwLjg4OSBDIDMzOC4zNDYgMjEzLjAzMCwzMzguNTQwIDIwOS45NzIsMzM4LjUyNSAyMDEuNTUzIEMgMzM4LjM4MiAxMjIuNjA5LDI2OS45NTcgNTkuMDg1LDE5MS4zNTggNjQuOTI2IE0yNjUuNDA2IDIxNC4xMTQgQyAyNjQuNTE0IDI0My45MjcsMjQxLjU5MSAyNzAuMjcxLDIxMS43NTMgMjc1Ljc3NCBDIDE3NS42MjkgMjgyLjQzNiwxNDAuOTE1IDI1Ny44NDgsMTM1LjA2MyAyMjEuNDU0IEMgMTM0LjYxNiAyMTguNjc5LDEzNC4xMTAgMjExLjUwMywxMzQuMzQ0IDIxMS4yNjkgQyAxMzQuNDEwIDIxMS4yMDMsMTYzLjk0NSAyMTEuMTgxLDE5OS45NzcgMjExLjIyMCBMIDI2NS40OTAgMjExLjI5MSAyNjUuNDA2IDIxNC4xMTQgIiBzdHJva2U9Im5vbmUiIGZpbGw9IiNhNGE0YWMiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PC9wYXRoPjxwYXRoIGlkPSJwYXRoMSIgZD0iTTMzOC41NzYgMjAxLjY5NCBDIDMzOC41NzYgMjA0LjE3OCwzMzguNjE5IDIwNS4xNTYsMzM4LjY3MiAyMDMuODY4IEMgMzM4LjcyNCAyMDIuNTgwLDMzOC43MjQgMjAwLjU0NywzMzguNjcxIDE5OS4zNTEgQyAzMzguNjE4IDE5OC4xNTYsMzM4LjU3NSAxOTkuMjEwLDMzOC41NzYgMjAxLjY5NCAiIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzljYTRhNCIgZmlsbC1ydWxlPSJldmVub2RkIj48L3BhdGg+PHBhdGggaWQ9InBhdGgyIiBkPSIiIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2E0YTRiMCIgZmlsbC1ydWxlPSJldmVub2RkIj48L3BhdGg+PHBhdGggaWQ9InBhdGgzIiBkPSIiIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2E0YTRiMCIgZmlsbC1ydWxlPSJldmVub2RkIj48L3BhdGg+PHBhdGggaWQ9InBhdGg0IiBkPSIiIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2E0YTRiMCIgZmlsbC1ydWxlPSJldmVub2RkIj48L3BhdGg+PC9nPjwvc3ZnPg==');
 
@@ -263,7 +271,7 @@ if (!class_exists('ScriptLoader'))
             if (is_array($settings) && array_key_exists('script', $settings))
             {
                 $script = $settings['script'];
-                $showOn = $settings['showOn'];
+                $showOn = isset($settings['showOn']) ? $settings['showOn'] : 'all';
 
                 // main bot
                 if ($script != '')
@@ -305,7 +313,7 @@ if (!class_exists('ScriptLoader'))
         include_once (CC_PLUGIN_DIR . '/meta.php');
 
         // create a custom nonce for submit verification later
-        echo '<input type="hidden" name="cc_post_meta_noncename" value="' . wp_create_nonce(__FILE__) . '" />';
+        echo '<input type="hidden" name="cc_post_meta_noncename" value="' . esc_attr(wp_create_nonce(__FILE__)) . '" />';
     }
 
     function collectchat_post_meta_save($post_id)
@@ -315,7 +323,7 @@ if (!class_exists('ScriptLoader'))
         if (!isset($_POST['cc_post_meta_noncename']) || !wp_verify_nonce($_POST['cc_post_meta_noncename'], __FILE__)) return $post_id;
 
         // check user permissions
-        if ($_POST['post_type'] == 'page')
+        if (isset($_POST['post_type']) && $_POST['post_type'] == 'page')
         {
             if (!current_user_can('edit_page', $post_id)) return $post_id;
 
@@ -332,7 +340,7 @@ if (!class_exists('ScriptLoader'))
 
         $current_data = get_post_meta($post_id, '_inpost_head_script', true);
 
-        $new_data = $_POST['_inpost_head_script'];
+        $new_data = isset($_POST['_inpost_head_script']) ? $_POST['_inpost_head_script'] : null;
 
         collectchat_post_meta_clean($new_data);
 
@@ -402,7 +410,7 @@ if (!class_exists('ScriptLoader'))
         }
     }
 
-    $scripts = new ScriptLoader();
+    $collectchat_script_loader = new Collectchat_Script_Loader();
 
 }
 ?>

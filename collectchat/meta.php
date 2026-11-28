@@ -8,9 +8,9 @@
 	?></textarea>
 	<?php
         if(!current_user_can( 'unfiltered_html' )) {
-        	echo '<p style="color:#ffc107"><b>Note:</b> ' . __('You do not have permission to add or edit scripts. Please contact your administrator.', 'collectchat') . '</p>';
+        	echo '<p style="color:#ffc107"><b>' . esc_html__('Note:', 'collectchat') . '</b> ' . esc_html__('You do not have permission to add or edit scripts. Please contact your administrator.', 'collectchat') . '</p>';
         } else {
-			echo '<p>'.__('Copy and paste the code snippet to add bot to this post or page', 'collectchat').'</p>'	;
+			echo '<p>'.esc_html__('Copy and paste the code snippet to add bot to this post or page', 'collectchat').'</p>'	;
 		}
     ?>
 </div>
