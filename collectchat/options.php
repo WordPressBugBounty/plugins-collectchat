@@ -6,6 +6,41 @@
   </div>
 
   <hr />
+  <?php
+  $cc_can_save = current_user_can('unfiltered_html');
+  $cc_connect_id = isset($_GET['cc_connect']) ? self::collectchat_bot_id(sanitize_text_field(wp_unslash($_GET['cc_connect']))) : '';
+  $cc_connected_id = isset($_GET['cc_connected']) ? self::collectchat_bot_id(sanitize_text_field(wp_unslash($_GET['cc_connected']))) : '';
+  $cc_saved = get_option('collectchat-plugin-settings');
+  $cc_has_script = is_array($cc_saved) && !empty($cc_saved['script']);
+  ?>
+  <?php if ($cc_connected_id !== '') : ?>
+    <div class="postbox" style="margin-top: 15px;"><div class="inside">
+      <p><b><?php esc_html_e('Your chatbot is on this site.', 'collectchat'); ?></b> <?php esc_html_e('If your site uses a caching plugin, clear its cache so visitors see the chatbot.', 'collectchat'); ?></p>
+      <p>
+        <a class="button button-primary" target="_blank" href="<?php echo esc_url('https://dashboard.collect.chat/' . $cc_connected_id . '/go-live?utm_source=wordpress_plugin'); ?>"><?php esc_html_e('Check it is live', 'collectchat'); ?></a>
+        <a class="button" target="_blank" href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('View your site', 'collectchat'); ?></a>
+      </p>
+    </div></div>
+  <?php elseif ($cc_connect_id !== '') : ?>
+    <div class="postbox" style="margin-top: 15px;"><div class="inside">
+      <h3><?php esc_html_e('Add your Collectchat chatbot to this site?', 'collectchat'); ?></h3>
+      <?php if ($cc_has_script) : ?>
+        <p><?php esc_html_e('This replaces the chatbot snippet saved here now.', 'collectchat'); ?></p>
+      <?php endif; ?>
+      <?php if ($cc_can_save) : ?>
+        <form method="post" action="<?php echo esc_url(admin_url('admin.php?page=collectchat')); ?>">
+          <?php wp_nonce_field('collectchat_connect'); ?>
+          <input type="hidden" name="collectchat_connect_bot" value="<?php echo esc_attr($cc_connect_id); ?>" />
+          <p>
+            <input class="button button-primary" type="submit" value="<?php esc_attr_e('Add chatbot', 'collectchat'); ?>" />
+            <a class="button" href="<?php echo esc_url(admin_url('admin.php?page=collectchat')); ?>"><?php esc_html_e('Cancel', 'collectchat'); ?></a>
+          </p>
+        </form>
+      <?php else : ?>
+        <p><?php esc_html_e('You do not have permission to add or edit scripts. Please contact your administrator.', 'collectchat'); ?></p>
+      <?php endif; ?>
+    </div></div>
+  <?php endif; ?>
   <div id="poststuff">
   <div id="post-body" class="metabox-holder columns-2">
     <div id="post-body-content">

@@ -4,7 +4,7 @@ Tags: chatbot, lead generation, lead capture, conversational form, chat widget
 Requires at least: 4.5
 Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 2.5.2
+Stable tag: 2.6.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -334,6 +334,9 @@ Please go to help.collect.chat and see if your questions are already answered. W
 3. Collectchat drag and drop chatbot builder.
  
 == Changelog ==
+= 2.6.0 =
+* Connect a chatbot from the Collectchat dashboard in one click, without pasting code
+
 = 2.5.2 =
 * Support for WordPress 7.2
 * Prepare the deactivation dialog for jQuery 4

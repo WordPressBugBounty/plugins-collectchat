@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Collectchat Chatbot
- * Version: 2.5.2
+ * Version: 2.6.0
  * Plugin URI: https://collect.chat
  * Description: No-code chatbot for lead generation, appointment booking and surveys. Build your bot in Collectchat and add it to any page or post.
  * Author: Collect.chat Inc.
@@ -67,6 +67,9 @@ if (!class_exists('Collectchat_Script_Loader'))
             // Message to rate the plugin
             add_action('admin_notices', array($this, 'collectchat_rating_request'));
             add_action('admin_init', array($this, 'collectchat_ignore_notice'));
+
+            // Connect link from the Collectchat dashboard
+            add_action('admin_init', array($this, 'collectchat_connect'));
 
 			// Deactivation feedback
 			require_once dirname( __FILE__ ) . '/deactivation-feedback/register.php';
@@ -196,6 +199,46 @@ if (!class_exists('Collectchat_Script_Loader'))
                 $settings['ignore_rating'] = "yes";
                 update_option('collectchat-plugin-settings', $settings, "no");
             }
+        }
+
+        // The bot id a dashboard connect link carries, or '' when the value isn't one.
+        static function collectchat_bot_id($value)
+        {
+            $id = is_string($value) ? trim($value) : '';
+            return preg_match('/^[a-f0-9]{24}$/i', $id) ? strtolower($id) : '';
+        }
+
+        // The same snippet the dashboard gives for a bot.
+        static function collectchat_snippet($bot_id)
+        {
+            return '<script>(function(w, d) { w.CollectId = "' . $bot_id . '"; var h = d.head || d.getElementsByTagName("head")[0]; var s = d.createElement("script"); s.setAttribute("type", "text/javascript"); s.async=true; s.setAttribute("src", "https://collectcdn.com/launcher.js"); h.appendChild(s); })(window, document);</script>';
+        }
+
+        // Saves the chatbot a dashboard connect link names, after the admin confirms it on
+        // the settings page. The link alone changes nothing: saving needs this nonce.
+        function collectchat_connect()
+        {
+            if (!isset($_POST['collectchat_connect_bot'])) return;
+
+            if (!current_user_can('manage_options') || !current_user_can('unfiltered_html')) {
+                wp_die(esc_html__('You do not have permission to add a chatbot to this site. Please contact your administrator.', 'collectchat'));
+            }
+            check_admin_referer('collectchat_connect');
+
+            $bot_id = self::collectchat_bot_id(sanitize_text_field(wp_unslash($_POST['collectchat_connect_bot'])));
+            if ($bot_id === '') {
+                wp_die(esc_html__('That connect link is not valid. Open your chatbot in the Collectchat dashboard and choose Connect WordPress again.', 'collectchat'));
+            }
+
+            $settings = get_option('collectchat-plugin-settings');
+            if (!is_array($settings)) $settings = array();
+            $settings['script'] = self::collectchat_snippet($bot_id);
+            if (empty($settings['showOn']) || $settings['showOn'] === 'none') $settings['showOn'] = 'all';
+            if (empty($settings['installedOn'])) $settings['installedOn'] = gmdate("Y/m/d");
+            update_option('collectchat-plugin-settings', $settings);
+
+            wp_safe_redirect(admin_url('admin.php?page=collectchat&cc_connected=' . $bot_id));
+            exit;
         }
 
         function collectchat_html_sanitize($input) {
